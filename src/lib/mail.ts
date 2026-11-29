@@ -138,14 +138,3 @@ export async function sendPortalCredentials(o: { to: string; name: string; login
   });
 }
 
-/** Emails a tax invoice PDF. Throws if the mail server refuses it. */
-export async function sendBillEmail(o: { to: string; name: string; billNo: string; total: string; pdf: Buffer; filename: string }) {
-  await send({
-    to: o.to,
-    subject: `Tax invoice ${o.billNo} - Shree Travels`,
-    html: `<p>Hi ${esc(o.name)},</p>
-      <p>Please find your tax invoice <b>${esc(o.billNo)}</b> for <b>${esc(o.total)}</b> attached as a PDF.</p>
-      <p>Shree Travels, Nagpur</p>`,
-    attachments: [{ filename: o.filename, content: o.pdf, contentType: "application/pdf" }],
-  });
-}
