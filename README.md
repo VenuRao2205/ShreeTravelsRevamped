@@ -25,8 +25,8 @@ Copy `.env.example` to `.env.local` and fill it in. Nothing works without `MONGO
 `.env.example` lists them all. The ones that matter most:
 - `NEXT_PUBLIC_SITE_URL` the public address (`https://www.shreetravelsnagpur.com`), used for links, sitemap and canonical tags
 - `MONGODB_URI`, `ADMIN_PASSWORD`
-- `PHONEPE_*` merchant ID, salt key and index (or the v2 client credentials), `PHONEPE_ENV` (test or production)
-- `SMTP_USER`, SMTP password and `MAIL_TO` for the contact and payment emails
+- `PHONEPE_ENV` (test or production), then either `PHONEPE_MERCHANT_ID`, `PHONEPE_SALT_KEY`, `PHONEPE_SALT_INDEX` (key-based) or `PHONEPE_CLIENT_ID`, `PHONEPE_CLIENT_SECRET`, `PHONEPE_CLIENT_VERSION` (v2). Webhook sign-in uses `PHONEPE_WEBHOOK_USER` and `PHONEPE_WEBHOOK_PASS`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_TO` for the contact and payment emails
 - `NEXT_PUBLIC_GOOGLE_REVIEW_URL` shows the "Write a Google review" button; `NEXT_PUBLIC_GOOGLE_MAPS_URL` sets the map link
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` for Search Console and Bing, if verified by HTML tag
 - `WHATSAPP_*` are for automatic WhatsApp alerts through Meta's Cloud API and are off until configured; click-to-chat links work without them
