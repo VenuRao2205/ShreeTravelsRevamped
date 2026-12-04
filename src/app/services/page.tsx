@@ -7,6 +7,7 @@ import Fleet from "@/components/home/Fleet";
 import CTA from "@/components/home/CTA";
 import { Fade, MaskLine } from "@/components/ui/motion";
 import { services } from "@/lib/site";
+import { serviceHasPage } from "@/content/landing";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -35,6 +36,9 @@ export default function ServicesPage() {
                 </h2>
                 <Fade delay={0.15}>
                   <p className="mt-4 max-w-md text-lg text-neutral-400">{s.blurb}</p>
+                  {serviceHasPage(s.slug) && (
+                    <Link href={`/services/${s.slug}`} className="btn-ghost mt-6">Details and rates</Link>
+                  )}
                 </Fade>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">

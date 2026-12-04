@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MaskLine, Fade } from "@/components/ui/motion";
 import { services } from "@/lib/site";
+import { serviceHref } from "@/content/landing";
 
 export default function ServiceRows() {
   return (
@@ -24,7 +25,7 @@ export default function ServiceRows() {
             <li key={s.slug}>
               <Fade delay={i * 0.04} y={10}>
                 <Link
-                  href={`/services#${s.slug}`}
+                  href={serviceHref(s.slug)}
                   className="group relative block overflow-hidden border-t border-white/15 py-7 sm:py-9"
                 >
                   <span

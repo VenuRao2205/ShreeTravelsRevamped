@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import { legalLinks, navLinks, serviceNames, site } from "@/lib/site";
+import { legalLinks, navLinks, services, site } from "@/lib/site";
+import { serviceHref } from "@/content/landing";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -52,9 +53,10 @@ export default function Footer() {
         <div>
           <h2 className="mb-5 font-display text-xl">Services</h2>
           <ul className="space-y-3 text-neutral-400">
-            {serviceNames.map((s) => (
-              <li key={s}><Link href="/services" className="transition-colors hover:text-accent">{s}</Link></li>
+            {services.map((s) => (
+              <li key={s.slug}><Link href={serviceHref(s.slug)} className="transition-colors hover:text-accent">{s.title}</Link></li>
             ))}
+            <li><Link href="/outstation" className="transition-colors hover:text-accent">Outstation taxi</Link></li>
           </ul>
         </div>
 
