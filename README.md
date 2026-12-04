@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shree Travels website
 
-## Getting Started
+Website for Shree Travels, a corporate car rental service in Nagpur (since 1994). Live at https://www.shreetravelsnagpur.com, hosted on Netlify.
 
-First, run the development server:
+Next.js 16 (App Router) + React 19 + TypeScript + Tailwind, MongoDB (Atlas) for enquiries, payments and reviews, PhonePe for online payment.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## What is in it
+- **Pages:** Home, About, Services (five service pages under `/services/<name>`), Rates, Outstation (six route pages under `/outstation/<route>`), Contact, Payment and payment status, Reviews, Privacy, Terms, Cancellation
+- **Rates** come from one editable file, `src/data/pricing.json`. The Rates page and the rate cards on the service and outstation pages all read it, so editing it updates every page
+- **Payments:** PhonePe (key-based v1 and OAuth v2 supported). The payment status is always re-checked with PhonePe's status API; webhook and redirect both reconcile, and emails are sent once only
+- **Invoice portal:** the admin makes a payment link per customer with several invoices; the customer signs in and pays the ones they pick
+- **Admin** at `/admin` (switched off until `ADMIN_PASSWORD` is set): enquiries, reviews, payments, payment links
+- **SEO:** a page title, description and canonical link on every page, sitemap and robots, structured data (business, service, FAQ, breadcrumbs), share image. Plan and open tasks: `seo-plan.md` in the Claude project "Shree Travels Revamp"
+- Billing, MIS and RCM are **not** part of the website. They live in the separate desktop billing app (https://github.com/VenuRao2205/shree-billing-app)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it
+    npm install
+    npm run dev       # http://localhost:3000
+    npm run lint
+    npm run build     # also type-checks
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` and fill it in. Nothing works without `MONGODB_URI` for the forms and `PHONEPE_*` for payments; the pages themselves render without them.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Settings (environment variables, set in Netlify for the live site)
+`.env.example` lists them all. The ones that matter most:
+- `NEXT_PUBLIC_SITE_URL` the public address (`https://www.shreetravelsnagpur.com`), used for links, sitemap and canonical tags
+- `MONGODB_URI`, `ADMIN_PASSWORD`
+- `PHONEPE_*` merchant ID, salt key and index (or the v2 client credentials), `PHONEPE_ENV` (test or production)
+- `SMTP_USER`, SMTP password and `MAIL_TO` for the contact and payment emails
+- `NEXT_PUBLIC_GOOGLE_REVIEW_URL` shows the "Write a Google review" button; `NEXT_PUBLIC_GOOGLE_MAPS_URL` sets the map link
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` for Search Console and Bing, if verified by HTML tag
+- `WHATSAPP_*` are for automatic WhatsApp alerts through Meta's Cloud API and are off until configured; click-to-chat links work without them
 
-## Learn More
+Never commit real keys. After changing a variable in Netlify, redeploy.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
+Every push to `main` deploys on Netlify (`netlify.toml`). Make `www.shreetravelsnagpur.com` the primary domain there so the `netlify.app` address redirects to it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Changing things
+- Vehicles, rates and notes: `src/data/pricing.json`
+- Services, outstation routes and their FAQs: `src/content/landing.ts`
+- Contact details, hours, service list: `src/lib/site.ts`
+- Page titles and social tags: `pageMeta()` in `src/lib/seo.ts`
